@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>Révisions CFC · Papiers Peints</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light only;
+  --bg: #f4efe6;
+  --bg-card: #faf6ee;
+  --ink: #1a1814;
+  --ink-soft: #4a453d;
+  --accent: #c2410c;
+  --accent-soft: #ea580c;
+  --line: #d4cab8;
+  --tag-bg: #e8dfc8;
+  --correct: #166534;
+  --correct-bg: #dcfce7;
+  --wrong: #991b1b;
+  --wrong-bg: #fee2e2;
+  --highlight: #fef3c7;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  background: #f4efe6 !important;
+  color: #1a1814 !important;
+}
+body {
+  background: #f4efe6 !important;
+  color: #1a1814 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(194, 65, 12, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(22, 101, 52, 0.04) 0%, transparent 40%);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  border-bottom: 2px solid var(--ink);
+  padding: 20px 24px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 1.4em;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg-card);
+  font-size: 0.7em;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.85em;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+nav a:hover {
+  background: var(--ink);
+  color: var(--bg-card);
+}
+
+/* HERO */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+}
+.hero-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-meta::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: clamp(2.5em, 6vw, 4.5em);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+.hero-desc {
+  font-size: 1.15em;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin-bottom: 30px;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+.stat-value {
+  font-family: 'Fraunces', serif;
+  font-size: 2em;
+  font-weight: 600;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+/* SECTIONS */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  border-top: 1px solid var(--line);
+}
+.section-header {
+  margin-bottom: 40px;
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8em;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8em, 4vw, 2.8em);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.section-subtitle {
+  color: var(--ink-soft);
+  margin-top: 12px;
+  font-size: 1.05em;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  transition: all 0.2s;
+}
+.card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3em;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.card p {
+  color: var(--ink-soft);
+  font-size: 0.95em;
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--ink);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+}
+.timeline-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.timeline-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.timeline-desc {
+  color: var(--ink-soft);
+  font-size: 0.95em;
+}
+
+/* TABLES */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+th {
+  background: var(--ink);
+  color: var(--bg-card);
+  padding: 14px 18px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+td {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+tr:hover td {
+  background: var(--highlight);
+}
+td:first-child {
+  font-weight: 600;
+}
+
+/* TYPES LIST */
+.types-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.type-item {
+  padding: 24px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.type-item h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.type-item h4::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.type-item p {
+  color: var(--ink-soft);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* SYMBOLS */
+.symbols-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.symbol-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.symbol-card:hover {
+  border-color: var(--accent);
+}
+.symbol-icon {
+  font-size: 2.5em;
+  margin-bottom: 12px;
+  display: block;
+}
+.symbol-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1em;
+  margin-bottom: 4px;
+}
+.symbol-desc {
+  font-size: 0.85em;
+  color: var(--ink-soft);
+}
+
+/* QUIZ */
+.quiz-container {
+  background: var(--bg-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 32px;
+  margin-top: 20px;
+}
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.quiz-progress-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: var(--ink-soft);
+}
+.quiz-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  background: var(--ink);
+  color: var(--bg-card);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+.progress-bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.quiz-tag {
+  display: inline-block;
+  background: var(--tag-bg);
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.quiz-question {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4em;
+  font-weight: 600;
+  margin-bottom: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quiz-option {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 1em;
+  color: var(--ink);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quiz-option:hover:not(.disabled) {
+  border-color: var(--ink);
+  background: var(--highlight);
+}
+.quiz-option .letter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  background: var(--ink);
+  color: var(--bg-card);
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.quiz-option.correct {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+}
+.quiz-option.correct .letter {
+  background: var(--correct);
+}
+.quiz-option.wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-bg);
+}
+.quiz-option.wrong .letter {
+  background: var(--wrong);
+}
+.quiz-option.disabled {
+  cursor: not-allowed;
+}
+.quiz-feedback {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: 6px;
+  border-left: 4px solid;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.quiz-feedback.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+}
+.quiz-feedback.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong);
+}
+.quiz-feedback strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 1.05em;
+}
+.quiz-feedback.correct strong {
+  color: var(--correct);
+}
+.quiz-feedback.wrong strong {
+  color: var(--wrong);
+}
+.btn {
+  background: var(--ink);
+  color: var(--bg-card);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95em;
+  font-weight: 600;
+  transition: all 0.15s;
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--bg-card);
+}
+
+.quiz-final {
+  text-align: center;
+  padding: 20px;
+}
+.quiz-final-emoji {
+  font-size: 4em;
+  margin-bottom: 16px;
+}
+.quiz-final h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 2em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.quiz-final-score {
+  font-family: 'Fraunces', serif;
+  font-size: 4em;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin: 20px 0;
+}
+.quiz-final-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.2em;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+/* TIPS */
+.tips {
+  background: var(--ink);
+  color: var(--bg-card);
+  padding: 32px;
+  border-radius: 8px;
+  margin-top: 30px;
+}
+.tips h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5em;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.tips ul {
+  list-style: none;
+  padding: 0;
+}
+.tips li {
+  padding: 10px 0;
+  border-top: 1px solid rgba(244, 239, 230, 0.15);
+  display: flex;
+  gap: 12px;
+}
+.tips li:first-child {
+  border-top: none;
+}
+.tips li::before {
+  content: "→";
+  color: var(--accent-soft);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+footer {
+  border-top: 2px solid var(--ink);
+  padding: 40px 24px;
+  margin-top: 40px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+footer .footer-mark {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.2em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+/* SHARE */
+.share-banner {
+  background: var(--accent);
+  color: var(--bg-card);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+.share-banner a {
+  color: var(--bg-card);
+  text-decoration: underline;
+  font-weight: 600;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav { gap: 0; }
+  nav a { padding: 6px 8px; font-size: 0.8em; }
+  .hero { padding: 40px 20px 30px; }
+  section { padding: 40px 20px; }
+  .quiz-container { padding: 20px; }
+  .quiz-question { font-size: 1.15em; }
+  .types-list { grid-template-columns: 1fr; }
+  .type-item { border-right: none; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 0.5s ease forwards; }
+
+/* PRINT */
+@media print {
+  header, .share-banner, #quiz, footer { display: none; }
+  body { background: white; }
+}
+
+/* FORCE LIGHT MODE - prevent iOS/Safari dark mode override */
+@media (prefers-color-scheme: dark) {
+  html, body {
+    background: #f4efe6 !important;
+    color: #1a1814 !important;
+  }
+  .hero h1, .section-title, .timeline-title, .card h3, .type-item h4, .quiz-question, .quiz-final h3, .symbol-name, .stat-value {
+    color: #1a1814 !important;
+  }
+  .hero-desc, .section-subtitle, .card p, .type-item p, .timeline-desc, .symbol-desc, .stat-label, .quiz-progress-text {
+    color: #4a453d !important;
+  }
+  .card, .quiz-container, .table-wrap, .types-list, .symbol-card {
+    background: #faf6ee !important;
+  }
+  .quiz-option {
+    background: #f4efe6 !important;
+    color: #1a1814 !important;
+  }
+  .quiz-feedback {
+    color: #1a1814 !important;
+  }
+  td, th {
+    color: inherit !important;
+  }
+  th {
+    background: #1a1814 !important;
+    color: #faf6ee !important;
+  }
+  td {
+    color: #1a1814 !important;
+  }
+  nav a {
+    color: #4a453d !important;
+  }
+  header {
+    background: #f4efe6 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="share-banner">
+  📚 Site de révision pour le CFC peintre · <a onclick="copyLink()" id="copyLink">Copier le lien pour partager</a>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-mark">CFC</span>
+      <span>Papiers Peints</span>
+    </div>
+    <nav>
+      <a href="#histoire">Histoire</a>
+      <a href="#impression">Impression</a>
+      <a href="#types">Types</a>
+      <a href="#dimensions">Dimensions</a>
+      <a href="#pose">Pose</a>
+      <a href="#symboles">Symboles</a>
+      <a href="#colles">Colles</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-meta">Connaissance professionnelle · Peintre en bâtiment</div>
+  <h1>Papiers peints,<br>revêtements muraux<br><em>et pour plafonds.</em></h1>
+  <p class="hero-desc">Fiche de révision complète pour le CFC. Tout ce qu'il faut savoir sur les papiers peints : histoire, techniques d'impression, types de revêtements, pose, dimensions et colles.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-value">7</div>
+      <div class="stat-label">Sections</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">25</div>
+      <div class="stat-label">Questions quiz</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">∞</div>
+      <div class="stat-label">Tentatives</div>
+    </div>
+  </div>
+</div>
+
+<section id="histoire">
+  <div class="section-header">
+    <div class="section-num">01 / Histoire</div>
+    <h2 class="section-title">De l'Antiquité à aujourd'hui</h2>
+    <p class="section-subtitle">L'évolution des revêtements muraux au fil des siècles.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Antiquité</div>
+      <div class="timeline-title">Tissus sur les murs</div>
+      <div class="timeline-desc">Les Égyptiens, Perses et Grecs recouvraient les murs de leurs palais avec des tissus. Le mot "tapisserie" vient du latin <em>tapétum</em> et de l'italien <em>tappeto</em>.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Moyen Âge</div>
+      <div class="timeline-title">Tapis tricotés et cuir gaufré</div>
+      <div class="timeline-desc">Apparition des tapis tricotés, tissés et brodés. On utilisait aussi du cuir gaufré d'or pour orner les murs.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Avant 1860</div>
+      <div class="timeline-title">Premiers papiers peints</div>
+      <div class="timeline-desc">Feuilles individuelles juxtaposées en lés, imprimées avec des modèles en bois sculptés (sorte de tampon) ou peints à la main. Motifs : ornements, mythes, légendes, paysages.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Vers 1860</div>
+      <div class="timeline-title">Révolution industrielle</div>
+      <div class="timeline-desc">Fabrication mécanique de longs lés en rouleaux. Impression rotative en lés ininterrompus. Production en grande quantité à coût réduit.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Aujourd'hui</div>
+      <div class="timeline-title">Numérique et personnalisation</div>
+      <div class="timeline-desc">Cylindres à découpe laser, motifs fraisés, impression numérique à la demande. Reproduction exacte des idées des designers.</div>
+    </div>
+  </div>
+</section>
+
+<section id="impression">
+  <div class="section-header">
+    <div class="section-num">02 / Techniques</div>
+    <h2 class="section-title">Procédés d'impression</h2>
+    <p class="section-subtitle">5 techniques modernes pour imprimer les revêtements muraux.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">01 · Rotative</div>
+      <h3>Impression par rotative</h3>
+      <p>Cylindres et pochoirs cylindriques comme matrice d'estampage. Chaque cylindre n'imprime qu'une seule couleur. Plusieurs cycles permettent d'obtenir l'image complète. <strong>Maximum 12 couleurs.</strong></p>
+    </div>
+    <div class="card">
+      <div class="card-tag">02 · Flexographie</div>
+      <h3>La flexographie</h3>
+      <p>Procédé à contrepression. L'encre ne se dépose que sur les zones saillantes du cylindre flexible. Couches d'encre plus épaisses sur les bordures.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">03 · Sérigraphie</div>
+      <h3>La sérigraphie</h3>
+      <p>Tamis cylindrique avec image en négatif. Une raclette fixe pousse l'encre pâteuse depuis l'intérieur via le pochoir. La peinture ne passe que par les ouvertures du tamis.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">04 · Numérique</div>
+      <h3>L'impression numérique</h3>
+      <p>"À la demande" depuis un modèle numérique. Techniques : laser, jet d'encre, électrostatique, thermo-sublimation. Quatre couleurs CMJN comme l'offset.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">05 · Héliogravure</div>
+      <h3>L'héliogravure</h3>
+      <p>Pendant de la typographie. Les parties creuses appliquent l'impression. Le papier absorbe l'encre des minuscules alvéoles. Trames très fines, qualité excellente, gros tirages.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Bonus · Gaufrage</div>
+      <h3>Le gaufrage</h3>
+      <p>Déformation du papier au dernier passage entre rouleau encreur et cylindre de contre-pression à <strong>haute pression</strong>. Haut de gamme = 2 couches de papier contrecollées avant gaufrage.</p>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div class="section-header">
+    <div class="section-num">03 / Catégories</div>
+    <h2 class="section-title">Types de revêtements muraux</h2>
+    <p class="section-subtitle">Classification complète selon les matériaux et usages.</p>
+  </div>
+
+  <h3 style="font-family: 'Fraunces', serif; font-size: 1.4em; margin-bottom: 16px; margin-top: 20px;">Classification générale (3 catégories)</h3>
+  <div class="cards" style="margin-bottom: 40px;">
+    <div class="card">
+      <div class="card-tag">Cat. 1</div>
+      <h3>Prêts à poser</h3>
+      <p>Revêtement avec support et motifs décoratifs sur l'endroit.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Cat. 2</div>
+      <h3>Pose ultérieure</h3>
+      <p>Revêtement contrecollé avec un autre revêtement après avoir été enduit de colle.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Cat. 3</div>
+      <h3>Matériaux de support</h3>
+      <p>Pare-vapeur, isolation thermique, réflexion de la chaleur, correction couleur, pontage de fissures, agent adhésif.</p>
+    </div>
+  </div>
+
+  <h3 style="font-family: 'Fraunces', serif; font-size: 1.4em; margin-bottom: 16px;">Détail par type</h3>
+  <div class="types-list">
+    <div class="type-item">
+      <h4>Revêtements en papier</h4>
+      <p>Différentes solidités : <strong>légers 90-110 g/m²</strong>, <strong>moyens 110-140 g/m²</strong>, <strong>lourds 140-180 g/m²</strong>. Plupart sont gaufrés.</p>
+    </div>
+    <div class="type-item">
+      <h4>Papier ingrain</h4>
+      <p>Granulés de bois mélangés à la pâte à papier, revêtus d'une couche de papier mince. <strong>À peindre.</strong></p>
+    </div>
+    <div class="type-item">
+      <h4>Papiers peints gaufrés</h4>
+      <p>Travaillés en relief pour souligner l'effet imprimé. Haut de gamme = 2 couches contrecollées.</p>
+    </div>
+    <div class="type-item">
+      <h4>Papiers peints en relief</h4>
+      <p>Matières synthétiques liquides appliquées puis gonflées. Imite enduit ou tissu, ressort détails motifs.</p>
+    </div>
+    <div class="type-item">
+      <h4>Vinyle (synthétiques)</h4>
+      <p><strong>Étanche, anti-tache, lavable.</strong> Pour surfaces fortement sollicitées : chambres d'enfant, couloirs, sanitaires. Sur papier, sur tissu, ou expansé (jusqu'à 1,5 mm).</p>
+    </div>
+    <div class="type-item">
+      <h4>Non-tissé</h4>
+      <p>Fibres de verre, synthétiques et/ou naturelles. <strong>Résistance aux déchirures, ne gonfle pas à l'eau.</strong></p>
+    </div>
+    <div class="type-item">
+      <h4>Textiles</h4>
+      <p>Ambiance chaleureuse, élégante ou rustique. 3 sortes : fil à fil, en tissu, sur mousse.</p>
+    </div>
+    <div class="type-item">
+      <h4>Métallisés</h4>
+      <p>3 types : <strong>papiers métallisés</strong> (alu contrecollé), <strong>papiers métalliques</strong> (PVC métallisé), <strong>Tekko</strong> (effet bronze, calandré, aspect damas).</p>
+    </div>
+    <div class="type-item">
+      <h4>Décor mural</h4>
+      <p>Plusieurs lés assemblés. Reproductions paysages, jardins, photos posters via impression offset.</p>
+    </div>
+    <div class="type-item">
+      <h4>Matériaux naturels</h4>
+      <p>Liège, fibres végétales, paille, feuilles, vermiculite, fixés sur papier ou non-tissé.</p>
+    </div>
+    <div class="type-item">
+      <h4>Velours</h4>
+      <p>Fibres synthétiques courtes pulvérisées électrostatiquement sur couche de colle. Aspect velours, daim.</p>
+    </div>
+    <div class="type-item">
+      <h4>À peindre (ingrain, non-tissé brut, fibres de verre)</h4>
+      <p>Conçus pour recevoir une peinture. Le tissu en fibres de verre renforce les fissures et les bords.</p>
+    </div>
+  </div>
+</section>
+
+<section id="dimensions">
+  <div class="section-header">
+    <div class="section-num">04 / Mesures</div>
+    <h2 class="section-title">Dimensions des rouleaux</h2>
+    <p class="section-subtitle">À connaître par cœur pour le calcul professionnel.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Désignation</th>
+          <th>Longueur</th>
+          <th>Largeur</th>
+          <th>Surface utile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rouleau normal</td>
+          <td>7,50 m</td>
+          <td>0,45 m</td>
+          <td>2,60 – 3,20 m²</td>
+        </tr>
+        <tr>
+          <td>Rouleau européen (Eurorouleau)</td>
+          <td><strong>10,05 m</strong></td>
+          <td><strong>0,53 m</strong></td>
+          <td>3,90 – 4,80 m²</td>
+        </tr>
+        <tr>
+          <td>Rouleau double</td>
+          <td>10,25 m</td>
+          <td>0,72 m</td>
+          <td>5,20 – 6,40 m²</td>
+        </tr>
+        <tr>
+          <td>Bobine ingrain</td>
+          <td><strong>125 m</strong></td>
+          <td><strong>0,75 m</strong></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tips">
+    <h3>À retenir absolument</h3>
+    <ul>
+      <li>1 rouleau européen = 1,5 rouleau normal</li>
+      <li>1 rouleau double = 2 rouleaux normaux</li>
+      <li>La plupart des papiers peints sur le marché sont des rouleaux européens</li>
+      <li>Les rouleaux normaux ne sont disponibles que pour quelques rares papiers peints spéciaux</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pose">
+  <div class="section-header">
+    <div class="section-num">05 / Mise en œuvre</div>
+    <h2 class="section-title">Types de pose</h2>
+    <p class="section-subtitle">Les différentes méthodes pour poser un papier peint.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">Méthode 1</div>
+      <h3>Pose bord à bord</h3>
+      <p>Joints vifs juxtaposés au plus juste sans chevauchement. Lissés si besoin avec une roulette à joints. Si le collage est précis, joints à peine visibles même avec lumière rasante.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Méthode 2</div>
+      <h3>Chevauchement et coupe double</h3>
+      <p>Bords collés en superposition sur quelques centimètres. Les deux lés sont coupés en même temps avec un couteau à lame rétractable, puis les bords retirés.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Méthode 3</div>
+      <h3>Pose à raccord libre</h3>
+      <p>Le motif ou rapport entre deux lés voisins ne doit pas être pris en compte au moment de la découpe et de la pose. <strong>Économie de matière.</strong></p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Méthode 4</div>
+      <h3>Pose avec raccord</h3>
+      <p>Répétition des motifs respectée lors de découpe et pose. Lés découpés plus longs que la hauteur effective. <strong>Plus de consommation de matière.</strong></p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Méthode 5</div>
+      <h3>Tissu tendu</h3>
+      <p>Matériau fixé sans colle sur sous-construction, dans un rail de serrage ou sur un support spécial.</p>
+    </div>
+  </div>
+</section>
+
+<section id="symboles">
+  <div class="section-header">
+    <div class="section-num">06 / Pictogrammes</div>
+    <h2 class="section-title">Symboles à connaître</h2>
+    <p class="section-subtitle">Étiquettes des rouleaux : décrypter les pictogrammes.</p>
+  </div>
+  <div class="symbols-grid">
+    <div class="symbol-card">
+      <span class="symbol-icon">🌗</span>
+      <div class="symbol-name">Demi-soleil</div>
+      <div class="symbol-desc">Résistance suffisante à la lumière</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-icon">☀️</span>
+      <div class="symbol-name">Soleil entier</div>
+      <div class="symbol-desc">Bonne / très bonne résistance à la lumière</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-icon">🔨</span>
+      <div class="symbol-name">Marteau</div>
+      <div class="symbol-desc">Résistant aux chocs</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-icon">💧</span>
+      <div class="symbol-name">Goutte / vague</div>
+      <div class="symbol-desc">Résistance humidité (lavable, lessivable)</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-icon">✂️</span>
+      <div class="symbol-name">Ciseaux + flèches</div>
+      <div class="symbol-desc">Sens de pose et raccord</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-icon">🔥</span>
+      <div class="symbol-name">Flamme</div>
+      <div class="symbol-desc">Comportement au feu (classement)</div>
+    </div>
+  </div>
+</section>
+
+<section id="colles">
+  <div class="section-header">
+    <div class="section-num">07 / Adhésifs</div>
+    <h2 class="section-title">Colles et proportions</h2>
+    <p class="section-subtitle">Le bon adhésif selon le type de revêtement.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Type de revêtement</th>
+          <th>Colle recommandée</th>
+          <th>Proportions (kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Papier ingrain, papier léger</td>
+          <td>Colle d'amidon</td>
+          <td>1 kg pour 5 kg d'eau</td>
+        </tr>
+        <tr>
+          <td>Papier moyen</td>
+          <td>Méthylcellulose</td>
+          <td>1 kg pour 20 kg d'eau (approx.)</td>
+        </tr>
+        <tr>
+          <td>Papier lourd, vinyle, textile, métallique</td>
+          <td>Méthylcellulose + résine synthétique</td>
+          <td>1 kg pour 15 kg d'eau (approx.)</td>
+        </tr>
+        <tr>
+          <td>Revêtements très lourds, spéciaux</td>
+          <td>Colle dispersion</td>
+          <td>Prête à l'emploi (1 + 0,5 max)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tips">
+    <h3>Règle d'or</h3>
+    <ul>
+      <li>Plus le revêtement est lourd, plus la colle doit être forte</li>
+      <li>Vérifier toujours les indications du fabricant sur l'étiquette</li>
+      <li>Les rouleaux numérotés doivent être posés dans l'ordre des numéros pour éviter différences de couleur</li>
+      <li>Vérifier les proportions précises avec ton patron ou ton prof (varient selon les marques)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="section-header">
+    <div class="section-num">08 / Entrainement</div>
+    <h2 class="section-title">Quiz interactif</h2>
+    <p class="section-subtitle">25 questions style CFC. Vise les 80% avant le jour J.</p>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <div class="quiz-progress-text">Question <span id="currentQ">1</span> / <span id="totalQ">25</span></div>
+      <div class="quiz-score">Score : <span id="score">0</span></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div id="quizContent"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">Bonne révision et bon courage à tous</div>
+  <div>Site créé pour les apprentis peintres CFC · Source : Technologie pour Peintre, p. 274-279</div>
+</footer>
+
+<script>
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    document.getElementById('copyLink').textContent = '✓ Lien copié !';
+    setTimeout(() => { document.getElementById('copyLink').textContent = 'Copier le lien pour partager'; }, 2000);
+  });
+}
+
+const questions = [
+  { tag: "Histoire", q: "Vers quelle année la fabrication mécanique de papier peint en rouleaux est-elle devenue possible ?", options: ["1760", "1860", "1900", "1950"], correct: 1, explain: "Vers 1860, l'impression rotative et la fabrication de longs lés en rouleaux se sont développées." },
+  { tag: "Histoire", q: "Quel matériau les Égyptiens, Perses et Grecs utilisaient-ils sur leurs murs ?", options: ["Du papyrus", "Des tissus", "Du cuir gaufré", "De la peinture à la chaux"], correct: 1, explain: "Ils recouvraient les murs de leurs palais avec des tissus." },
+  { tag: "Histoire", q: "D'où vient le mot « tapisserie » ?", options: ["Du grec « tapis »", "Du latin tapétum et de l'italien tappeto", "De l'arabe tapiz", "Du français ancien taper"], correct: 1, explain: "Du latin tapétum et de l'italien tappeto." },
+  { tag: "Histoire", q: "Quel revêtement utilisait-on aussi au Moyen Âge en plus des tapis ?", options: ["Le papier de riz", "Le cuir gaufré d'or", "Le velours synthétique", "La soie peinte"], correct: 1, explain: "Au Moyen Âge, on utilisait des tapis tricotés/tissés/brodés ET du cuir gaufré d'or pour orner les murs." },
+  { tag: "Impression", q: "Combien de couleurs maximum peut-on imprimer sur un papier peint en rotative ?", options: ["4 couleurs", "8 couleurs", "12 couleurs", "Toutes les couleurs"], correct: 2, explain: "Maximum 12 couleurs - chaque cylindre n'imprime qu'une seule couleur, donc max 12 cycles." },
+  { tag: "Impression", q: "Dans la flexographie, l'encre se dépose...", options: ["Dans les zones creuses", "Sur les zones saillantes du cylindre flexible", "Via un tamis", "Par jet d'encre"], correct: 1, explain: "Procédé à contrepression : l'encre ne se dépose que sur les zones saillantes du cylindre flexible." },
+  { tag: "Impression", q: "Quelles sont les 4 couleurs traditionnelles de l'impression numérique ?", options: ["RVB", "CMJN", "RGBA", "PANTONE"], correct: 1, explain: "CMJN (Cyan, Magenta, Jaune, Noir), comme l'impression offset." },
+  { tag: "Impression", q: "Quel procédé utilise un tamis cylindrique avec image en négatif ?", options: ["Flexographie", "Sérigraphie", "Héliogravure", "Numérique"], correct: 1, explain: "La sérigraphie : raclette fixe pousse l'encre via le pochoir, image en négatif sur le tamis." },
+  { tag: "Gaufrage", q: "Le gaufrage consiste à...", options: ["Imprimer plusieurs couleurs", "Déformer la surface du papier à haute pression", "Coller deux papiers ensemble", "Vernir la surface"], correct: 1, explain: "Déformer la surface du papier au dernier passage entre rouleau encreur et cylindre de contre-pression à haute pression." },
+  { tag: "Grammage", q: "Quel est le grammage d'un papier peint moyen ?", options: ["50 à 90 g/m²", "90 à 110 g/m²", "110 à 140 g/m²", "140 à 180 g/m²"], correct: 2, explain: "Moyens : 110 à 140 g/m². Légers : 90-110 g/m². Lourds : 140-180 g/m²." },
+  { tag: "Types", q: "Quel revêtement est étanche, anti-tache et idéal pour les sanitaires ?", options: ["Papier ingrain", "Vinyle (synthétique)", "Papier textile", "Toile de jute"], correct: 1, explain: "Le vinyle (revêtement synthétique) est étanche, anti-tache et facile à nettoyer." },
+  { tag: "Types", q: "Quelle particularité a le papier peint non-tissé ?", options: ["Il gonfle à l'eau", "Il ne gonfle pas en cas d'absorption d'eau", "Il est très fragile", "Il se pose sans colle"], correct: 1, explain: "Les non-tissés présentent résistance aux déchirures, stabilité élevée et NE GONFLENT PAS à l'eau." },
+  { tag: "Types", q: "Qu'est-ce qu'un papier peint Tekko ?", options: ["Un vinyle expansé", "Un papier ingrain japonais", "Un papier gaufré à effet bronze haut de gamme", "Un non-tissé en fibre de verre"], correct: 2, explain: "Tekko = papier haut de gamme imprimé en plusieurs couches avec vernis bronze, calandré, aspect damas/soie." },
+  { tag: "Types", q: "Citez les 3 types de revêtements muraux métallisés", options: ["Or, argent, bronze", "Papiers métallisés, papiers métalliques, Tekko", "Aluminium, cuivre, étain", "Vinyle, papier, tissu"], correct: 1, explain: "1) Papiers métallisés (feuille alu contrecollée), 2) Papiers métalliques (PVC métallisé), 3) Tekko (effet bronze)." },
+  { tag: "À peindre", q: "Quel revêtement à peindre est constitué de granulés de bois entre 2 couches de papier ?", options: ["Non-tissé brut", "Calicot", "Papier ingrain", "Toile de jute"], correct: 2, explain: "Le papier ingrain : différentes tailles de granulés de bois mélangés à la pâte à papier, revêtus d'une autre couche de papier mince." },
+  { tag: "À peindre", q: "Qu'est-ce que la toile de jute ?", options: ["Un tissu fin en coton", "Un tissu grossier en fibres de chanvre", "Un non-tissé synthétique", "Un papier renforcé"], correct: 1, explain: "Tissu grossier à larges mailles fabriqué à partir de fibres brunes des tiges de chanvre. Aujourd'hui remplacé par le tissu en fibre de verre." },
+  { tag: "Dimensions", q: "Quelle est la longueur d'un rouleau européen (Eurorouleau) ?", options: ["7,50 m", "10,05 m", "10,25 m", "125 m"], correct: 1, explain: "Rouleau européen : 10,05 m de longueur × 0,53 m de largeur." },
+  { tag: "Dimensions", q: "Quelle est la largeur d'un rouleau européen ?", options: ["0,45 m", "0,53 m", "0,72 m", "0,75 m"], correct: 1, explain: "0,53 m de largeur (surface utile 3,90 à 4,80 m²)." },
+  { tag: "Dimensions", q: "Quelles sont les dimensions d'une bobine de papier ingrain ?", options: ["7,50 m × 0,45 m", "10,05 m × 0,53 m", "125 m × 0,75 m", "100 m × 1 m"], correct: 2, explain: "Bobine ingrain : 125 m de longueur × 0,75 m de largeur." },
+  { tag: "Dimensions", q: "1 rouleau européen correspond à combien de rouleaux normaux ?", options: ["1 rouleau", "1,5 rouleau", "2 rouleaux", "2,5 rouleaux"], correct: 1, explain: "1 rouleau européen = 1,5 rouleau normal. 1 rouleau double = 2 rouleaux normaux." },
+  { tag: "Pose", q: "Que faire pour une pose 'bord à bord' ?", options: ["Superposer les bords sur quelques cm", "Juxtaposer les joints sans chevauchement, lisser à la roulette", "Laisser 1 cm d'espace", "Coller en diagonale"], correct: 1, explain: "Pose bord à bord : joints juxtaposés au plus juste sans chevauchement, lissés avec une roulette à joints." },
+  { tag: "Pose", q: "Pose 'avec raccord' signifie...", options: ["Le motif n'a pas d'importance", "La répétition du motif doit être respectée, plus de matière consommée", "On colle bord à bord sans précaution", "On utilise une colle spéciale"], correct: 1, explain: "Pose avec raccord = répétition des motifs respectée, lés découpés plus longs, donc plus de consommation de matière." },
+  { tag: "Symboles", q: "Que signifie le symbole demi-soleil (demi-cercle avec rayons) ?", options: ["Résistance suffisante à la lumière", "Bonne résistance à la lumière", "Très bonne résistance", "Résistance excellente"], correct: 0, explain: "Demi-soleil = résistance SUFFISANTE à la lumière. Soleil entier = BONNE résistance." },
+  { tag: "Symboles", q: "Que signifie le symbole marteau ?", options: ["À poser au marteau", "Résistant aux chocs", "Lourd à poser", "À fixer mécaniquement"], correct: 1, explain: "Marteau = résistant aux chocs (donc papier peint robuste, idéal couloirs/zones de passage)." },
+  { tag: "Colles", q: "Quelle colle pour le papier ingrain ?", options: ["Colle dispersion uniquement", "Colle d'amidon ou méthylcellulose", "Colle néoprène", "Colle PVC"], correct: 1, explain: "Pour le papier ingrain : colle d'amidon ou colle méthylcellulose (papier classique, léger à moyen)." }
+];
+
+let currentQ = 0, score = 0, answered = false;
+const totalEl = document.getElementById('totalQ');
+const currentEl = document.getElementById('currentQ');
+const scoreEl = document.getElementById('score');
+const progressEl = document.getElementById('progress');
+const contentEl = document.getElementById('quizContent');
+totalEl.textContent = questions.length;
+
+function showQuestion() {
+  if (currentQ >= questions.length) { showFinal(); return; }
+  answered = false;
+  currentEl.textContent = currentQ + 1;
+  progressEl.style.width = ((currentQ) / questions.length * 100) + '%';
+  const q = questions[currentQ];
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = `<div class="fade-in"><span class="quiz-tag">${q.tag}</span><div class="quiz-question">${q.q}</div><div class="quiz-options">`;
+  q.options.forEach((opt, i) => {
+    html += `<button class="quiz-option" onclick="selectAnswer(${i})" data-idx="${i}"><span class="letter">${letters[i]}</span><span>${opt}</span></button>`;
+  });
+  html += `</div><div id="feedback"></div></div>`;
+  contentEl.innerHTML = html;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const buttons = document.querySelectorAll('.quiz-option');
+  buttons.forEach(b => b.classList.add('disabled'));
+  if (idx === q.correct) {
+    buttons[idx].classList.add('correct');
+    score++;
+    scoreEl.textContent = score;
+    document.getElementById('feedback').innerHTML = `<div class="quiz-feedback correct"><strong>✓ Correct !</strong>${q.explain}</div><button class="btn" onclick="nextQuestion()">Question suivante →</button>`;
+  } else {
+    buttons[idx].classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    document.getElementById('feedback').innerHTML = `<div class="quiz-feedback wrong"><strong>✗ Incorrect</strong>${q.explain}</div><button class="btn" onclick="nextQuestion()">Question suivante →</button>`;
+  }
+}
+
+function nextQuestion() { currentQ++; showQuestion(); }
+
+function showFinal() {
+  progressEl.style.width = '100%';
+  const pct = Math.round(score / questions.length * 100);
+  let msg = '', emoji = '';
+  if (pct >= 80) { msg = "Excellent ! T'es prêt pour l'éval"; emoji = '🔥'; }
+  else if (pct >= 60) { msg = "Pas mal ! Encore quelques révisions et c'est bon"; emoji = '💪'; }
+  else if (pct >= 40) { msg = "Faut bosser encore, relis la fiche et refais le quiz"; emoji = '📖'; }
+  else { msg = "Reprends la fiche depuis le début, tu vas y arriver"; emoji = '🎯'; }
+  contentEl.innerHTML = `<div class="quiz-final fade-in"><div class="quiz-final-emoji">${emoji}</div><h3>Quiz terminé</h3><div class="quiz-final-score">${score} / ${questions.length}</div><div class="quiz-final-pct">${pct}%</div><p style="margin-bottom: 20px; color: var(--ink-soft);">${msg}</p><button class="btn" onclick="restart()">Recommencer</button> <button class="btn btn-outline" onclick="document.getElementById('histoire').scrollIntoView()">Relire la fiche</button></div>`;
+}
+
+function restart() { currentQ = 0; score = 0; scoreEl.textContent = 0; showQuestion(); }
+showQuestion();
+</script>
+</body>
+</html>
